@@ -1,41 +1,89 @@
-# Kodi Library Refresh
+# Kodi Library Refresh (Fork)
 
-![GitHub Downloads (all assets, latest release)](https://img.shields.io/github/downloads/LinogeFly/kodi-library-refresh/latest/total)
+⚠️ **This is a fork of https://github.com/LinogeFly/kodi-library-refresh**
 
-A service add-on for Kodi that helps to keep its libraries up to date.
+This fork adds **network media source support** for Kodi VFS paths such as `smb://` and `nfs://` by introducing a safe polling-based watcher.
 
-The add-on watches for changes in media sources and automatically refreshes Kodi libraries, by performing library scans and clean ups, depending on how exactly files and directories were changed. For example, if new files were added, only library scan would be done, without running a clean up, which should run only if files get deleted or moved.
+---
 
-**Note:** Only local file system sources are currently supported. Network sources support is not yet implemented.
+## About
+
+A service add-on for Kodi that helps keep its libraries up to date.
+
+The add-on watches for changes in media sources and automatically refreshes Kodi libraries by performing library scans and clean-ups depending on how files and directories were changed.
+
+- New files → library scan
+- Deleted or moved files → library clean
+- Mixed changes → scan + clean
+
+Local filesystem paths use native filesystem events.  
+**Network paths use polling with an offline guard** to prevent accidental mass deletions when a NAS or share disconnects.
+
+---
 
 ## Features
 
-- Allows to refresh video library, music library, or both.
-- Refreshes only when nothing is playing.
+- Supports **video**, **music**, or **both** libraries
+- Refreshes only when nothing is playing
+- **Local paths**: watchdog filesystem events
+- **Network paths (`smb://`, `nfs://`)**: polling via Kodi VFS
+- Offline-share protection to avoid false deletes
+- Works on LibreELEC / Kodi service add-on model
 
-### Not yet implemented
+---
 
-- Network media sources.
+## Network Media Sources (Fork enhancement)
+
+This fork supports network media sources using a polling watcher:
+
+- `smb://`
+- `nfs://`
+- other Kodi VFS paths
+
+Because Kodi VFS paths do not reliably emit filesystem events, polling is used instead.  
+Polling is debounced and guarded to prevent cleanup when a network share temporarily disappears.
+
+---
 
 ## Installation
 
-The add-on is not yet published to the official Kodi repository, so you have to install it from zip file for now. I haven't tried to publish the add-on simply because it's not yet finished. The add-on not in the shape I would feel comfortable publishing it. Things that needed to be done before publishing are:
-
-1. More testing. The add-on hasn't been properly tested yet. I covered many use cases with automated tests, but not that many actual people have tried the add-on so far. I want to be sure it works as it should in different Kodi setups.
-2. Network sources support. It is an important feature that I would like to get implemented before publishing to the official Kodi repository.
+The add-on is not published in the official Kodi repository and must be installed from a ZIP file.
 
 ### Install from zip file
 
-1. Download the latest installation file from [here](https://github.com/LinogeFly/kodi-library-refresh/releases/latest). Look for kodi-library-refresh-x.x.x.zip file under Assets.
-2. Make sure you have "Unknown resources" setting enabled in Kodi. Find the setting under Settings > System > Add-ons > General section.
-3. Go to Settings > Add-ons section, find "Install from zip file" action and then select the zip file you downloaded in step 1.
+1. Download a release ZIP from this fork’s **Releases** page.
+2. Enable **Unknown sources** in Kodi:
+   - Settings → System → Add-ons → General
+3. Go to:
+   - Settings → Add-ons → Install from zip file
+4. Select the downloaded ZIP.
+
+---
 
 ## Usage
 
-There is almost no configuration for the add-on, and it's done intentionally that way. Just make sure the add-on is installed, enabled and it should work out of the box. The only thing you can configure is what libraries you want to get automatically refreshed. Use "Refresh videos" and "Refresh music" settings to configure that.
+There is intentionally minimal configuration.
 
-**Note:** If you add new media sources, after the add-on has been installed, you need to either restart Kodi or the add-on itself for the new media sources to be picked up by the add-on.
+- Install and enable the add-on
+- Choose whether to refresh:
+  - Videos
+  - Music
+  - Both
+
+**Note:**  
+If you add new media sources after installation, restart Kodi or restart the add-on so the new sources are picked up.
+
+---
+
+## Versioning
+
+- Add-on ID: `service.library-refresh`
+- Fork version: **0.1.2**
+- Base version: 0.1.1 (LinogeFly)
+
+---
 
 ## Credits
 
-Inspired by [Library Watchdog](https://kodi.tv/addons/nexus/service.librarywatchdog) add-on, which unfortunately is not supported anymore.
+Original add-on by **LinogeFly**  
+Inspired by the [Library Watchdog](https://kodi.tv/addons/nexus/service.librarywatchdog) add-on.
